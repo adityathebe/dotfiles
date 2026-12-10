@@ -1,0 +1,90 @@
+#!/bin/env bash
+
+# Brevity
+alias df='df -h'
+alias downl='aria2c -c -x 8 -s 8'
+alias du='du -ch'
+alias ff='fastfetch'
+alias h='history'
+alias hs='history | rg'
+alias k15="killall -15"
+alias k9="killall -9"
+alias lg='ls -alF | rg -i'
+alias lh='ls -alF --color=auto --group-directories-first'
+alias ll='ls -l --color=auto --group-directories-first'
+alias ls='ls -hN --color=auto --group-directories-first'
+alias mkdir='mkdir -v'
+alias mv="mv -iv"
+alias pac_cache_size='du -sh /var/cache/pacman/pkg/'
+alias qrgen=' qrencode -t ANSI'
+alias rm="rm -v"
+alias rss="newsboat"
+alias tf="terraform"
+alias wget='wget --hsts-file="$XDG_DATA_HOME/wget-hsts"' # Inorder to avoid history file in $HOME
+alias xcp='xclip -selection clipboard'
+alias zzz='sudo systemctl suspend'
+
+# systemctl aliases
+alias sc-disable="sudo systemctl disable"
+alias sc-enable="sudo systemctl enable"
+alias sc-status="systemctl status"
+alias sc-start="sudo systemctl start"
+alias sc-restart="sudo systemctl restart"
+alias sc-stop="sudo systemctl stop"
+
+# Enforce alias expansion.
+# 	A trailing space in VALUE causes the next word to be checked for alias 
+# 	substitution when the alias is expanded
+alias sudo='sudo ' 
+alias watch='watch --color '
+
+# Program alternatives
+alias ls="eza"
+alias cat="bat"
+alias vim="nvim"
+
+# Git
+alias cdr='cd $(git rev-parse --show-toplevel)' # jumps to the root path of a git repository
+alias gb='git branch'
+alias gca='git commit --amend'
+alias gsu='git stash -u'
+alias gsp='git stash pop'
+alias gco='git checkout'
+alias grh='git reset --hard'
+alias gst='git status'
+alias gu='git reset HEAD' # unstage a file
+alias gs='git switch'
+alias gfp='git fetch --prune'
+alias gap='git add -p'
+alias gd='git diff'
+alias gds='git diff --staged'
+alias gwt='git worktree '
+
+# Edit commonly updated configs
+alias aliases='vim ~/.config/.aliases'
+alias bspconf='vim ~/.config/bspwm/bspwmrc'
+alias polyconf='vim ~/.config/polybar/config.ini'
+alias zshrc="vim ~/.config/zsh/.zshrc"
+
+# Bare Git Repository Controller for dotfiles
+alias dotfile='/usr/bin/git --git-dir=$HOME/.dotfilesGitBareRepo --work-tree=$HOME/.config'
+
+# Video downloaders
+alias yt="yt-dlp --add-metadata -f 'bestvideo[ext=mp4]'"
+alias yta="yt-dlp --downloader aria2c"
+
+# Use DNS to get the public IP
+alias publicip='dig +short myip.opendns.com @resolver1.opendns.com -4'
+
+# speedtest: get a 100MB file via wget
+alias speedtest="wget -O /dev/null http://speedtest.wdc01.softlayer.com/downloads/test100.zip" 
+
+# URL encode and decode
+alias urlencode='python -c "import sys, urllib.parse as ul; [sys.stdout.write(ul.quote_plus(l)) for l in sys.stdin]"'
+alias urldecode='python -c "import sys, urllib.parse as ul; [sys.stdout.write(ul.unquote_plus(l)) for l in sys.stdin]"'
+
+# Sops easy encrypt/decrypt
+alias sopse='sops --encrypt --age $(cat $SOPS_AGE_KEY_FILE | rg -oP "public key: \K(.*)")'
+alias sopsd='sops --decrypt --age $(cat $SOPS_AGE_KEY_FILE | rg -oP "public key: \K(.*)")'
+
+alias videoexif='exiftool -s -s -s -FileType -CompressorID -AudioFormat'
